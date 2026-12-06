@@ -11,7 +11,7 @@ import (
 	"github.com/EchoMusicApp/Echo-Music/internal/proc"
 )
 
-const issuesURL = "https://github.com/EchoMusicApp/Desktop/issues/new"
+const issuesURL = "https://github.com/gesometeusa-maker/Sonifyx-Desktop/issues/new"
 
 const versionTimeout = 5 * time.Second
 

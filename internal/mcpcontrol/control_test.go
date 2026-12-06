@@ -279,7 +279,7 @@ func TestIPCErrors(t *testing.T) {
 		err  error
 		hint string
 	}{
-		{os.ErrNotExist, "start Echo Music"},
+		{os.ErrNotExist, "start Sonifyx Music"},
 		{errors.New("bad socket location"), "bad socket location"},
 	} {
 		_, err := callIPC(t.Context(), func(context.Context) (net.Conn, error) { return nil, test.err }, "now_playing", nil)

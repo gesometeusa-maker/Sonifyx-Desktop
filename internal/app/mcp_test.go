@@ -179,7 +179,7 @@ func TestMCPControlStateAndSearch(t *testing.T) {
 }
 
 func TestMCPSetupPreservesLaunchArguments(t *testing.T) {
-	const executable = `C:\Music Apps\Echo Music's + music\Echo Music.exe`
+	const executable = `C:\Music Apps\Sonifyx Music's + music\Sonifyx Music.exe`
 	launch := mcpLaunchFor(executable, "windows", "", "")
 	var config struct{ MCPServers map[string]mcpLaunch }
 	if err := json.Unmarshal([]byte(launch.config()), &config); err != nil ||
@@ -194,7 +194,7 @@ func TestMCPSetupPreservesLaunchArguments(t *testing.T) {
 	if flatpak.Command != "flatpak" || !slices.Equal(flatpak.Args, []string{"run", "--command=echomusic", "echo.music.iad1tya", "--mcp"}) {
 		t.Fatalf("Flatpak launch: %+v", flatpak)
 	}
-	bundle := "/Applications/Echo Music.app/Contents/MacOS/Echo Music"
+	bundle := "/Applications/Sonifyx Music.app/Contents/MacOS/Sonifyx Music"
 	if launch := mcpLaunchFor(bundle, "darwin", "", ""); launch.Command != bundle {
 		t.Fatalf("macOS launch: %+v", launch)
 	}
@@ -221,7 +221,7 @@ func TestMCPSettingsShowSetupAndListenerFailure(t *testing.T) {
 	if !strings.Contains(visible, "test socket conflict") || strings.Contains(visible, "Copy JSON config") {
 		t.Fatalf("unexpected MCP settings: %s", visible)
 	}
-	if err := tester.Click("Copy setup prompt"); err != nil || !strings.Contains(tester.Clipboard(), "Connect my running Echo Music") {
+	if err := tester.Click("Copy setup prompt"); err != nil || !strings.Contains(tester.Clipboard(), "Connect my running Sonifyx Music") {
 		t.Fatal("setup prompt unavailable")
 	}
 	if err := tester.Click("Advanced"); err != nil {
@@ -308,7 +308,7 @@ func TestMCPCollectionPlayback(t *testing.T) {
 func TestMCPLikeAndRadio(t *testing.T) {
 	a, _ := playbackApp(t)
 	a.settings.MCPControl = true
-	if _, err := a.mcpCall(t.Context(), "like", json.RawMessage(`{"rating":"like"}`)); err == nil || !strings.Contains(err.Error(), "sign in to Echo Music") {
+	if _, err := a.mcpCall(t.Context(), "like", json.RawMessage(`{"rating":"like"}`)); err == nil || !strings.Contains(err.Error(), "sign in to Sonifyx Music") {
 		t.Fatalf("signed-out rating: %v", err)
 	}
 	a.current = youtube.MusicItem{VideoID: "9cHbvRUALrc", Title: "Seed"}

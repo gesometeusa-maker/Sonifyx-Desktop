@@ -1653,7 +1653,7 @@ func TestReportProblemOpensPrefilledIssue(t *testing.T) {
 		t.Fatalf("opened %d links, want 1", len(opened))
 	}
 	u, err := url.Parse(opened[0])
-	if err != nil || u.Host != "github.com" || u.Path != "/EchoMusicApp/Desktop/issues/new" {
+	if err != nil || u.Host != "github.com" || u.Path != "/gesometeusa-maker/Sonifyx-Desktop/issues/new" {
 		t.Fatalf("unexpected link %s (%v)", opened[0], err)
 	}
 	if strings.Contains(opened[0], "SAPISID") {
@@ -1680,12 +1680,12 @@ func TestSupportCardOpensKoFi(t *testing.T) {
 	if err := tt.Click("Search settings"); err != nil {
 		t.Fatal(err)
 	}
-	tt.Type("coffee")
+	tt.Type("instagram")
 	tt.Frame()
 	if err := tt.Click("Visit"); err != nil {
 		t.Fatal(err)
 	}
-	want := "https://buymeacoffee.com/iad1tya"
+	want := "https://www.instagram.com/arna._.vsingh/"
 	if len(opened) != 1 || opened[0] != want {
 		t.Fatalf("opened %v, want %q", opened, want)
 	}
@@ -1796,7 +1796,7 @@ func TestSignInDialogScrollsInAShortWindow(t *testing.T) {
 	if !ok || panel.Y < 0 || panel.Y+panel.H > height {
 		t.Fatalf("the dialog is not inside the window: %+v", panel)
 	}
-	const note = "Echo Music saves the session in a file in its data folder that only your user can read. Sign out to remove Echo Music's saved copy."
+	const note = "Sonifyx Music saves the session in a file in its data folder that only your user can read. Sign out to remove Sonifyx Music's saved copy."
 	if r, ok := tt.Find(note); ok && r.H > 0 {
 		t.Fatal("the end of the dialog is already in view, so the window is not shorter than it")
 	}

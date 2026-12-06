@@ -819,7 +819,7 @@ func openOto() (device, error) {
 		SampleRate:      sampleRate,
 		ChannelCount:    channelCount,
 		Format:          oto.FormatSignedInt16LE,
-		ApplicationName: "Echo Music",
+		ApplicationName: "Sonifyx Music",
 	})
 	if err != nil {
 		return nil, err

@@ -35,7 +35,7 @@ var playErrorRules = []struct {
 	},
 	{
 		formatUnavailablePhrases,
-		"YouTube did not offer audio for this track. Try again later, or update Echo Music.",
+		"YouTube did not offer audio for this track. Try again later, or update Sonifyx Music.",
 	},
 	{
 		[]string{"playing needs ffmpeg"},

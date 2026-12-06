@@ -21,7 +21,7 @@ func (a *app) updatesCard(c *ui.Context) {
 		version := currentAppVersion()
 		ui.Column(c).Gap(12).Children(func() {
 			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-				settingLabel(c, "Echo Music "+version, a.updateSubtitle()).Grow(1)
+				settingLabel(c, "Sonifyx Music "+version, a.updateSubtitle()).Grow(1)
 				label := "Check for updates"
 				if a.updates.check.busy() {
 					label = "Checking…"
@@ -45,7 +45,7 @@ func (a *app) updatesCard(c *ui.Context) {
 
 func (a *app) updateSubtitle() string {
 	if a.updates.available != "" {
-		return "Echo Music " + a.updates.available + " is available."
+		return "Sonifyx Music " + a.updates.available + " is available."
 	}
 	if !a.updates.lastChecked.IsZero() {
 		return "Last checked " + a.updates.lastChecked.Format("Jan 2, 15:04") + "."
@@ -59,19 +59,14 @@ type supportOption struct {
 }
 
 var supportOptions = []supportOption{
-	{key: "coffee", title: "Buy Me a Coffee", subtitle: "buymeacoffee.com/iad1tya", target: "https://buymeacoffee.com/iad1tya", isLink: true},
-	{key: "upi", title: "UPI / GPay", subtitle: "iad1tya@upi", target: "iad1tya@upi"},
-	{key: "github", title: "GitHub Sponsors", subtitle: "github.com/sponsors/iad1tya", target: "https://github.com/sponsors/iad1tya", isLink: true},
-	{key: "patreon", title: "Patreon", subtitle: "patreon.com/cw/iad1tya", target: "https://www.patreon.com/cw/iad1tya", isLink: true},
-	{key: "btc", title: "Bitcoin", subtitle: "bc1qcvyr7eekha8uytmffcvgzf4h7xy7shqzke35fy", target: "bc1qcvyr7eekha8uytmffcvgzf4h7xy7shqzke35fy"},
-	{key: "eth", title: "Ethereum", subtitle: "0x51bc91022E2dCef9974D5db2A0e22d57B360e700", target: "0x51bc91022E2dCef9974D5db2A0e22d57B360e700"},
-	{key: "sol", title: "Solana", subtitle: "9wjca3EQnEiqzqgy7N5iqS1JGXJiknMQv6zHgL96t94S", target: "9wjca3EQnEiqzqgy7N5iqS1JGXJiknMQv6zHgL96t94S"},
+	{key: "instagram", title: "Instagram", subtitle: "@arna._.vsingh", target: "https://www.instagram.com/arna._.vsingh/", isLink: true},
+	{key: "discord", title: "Discord", subtitle: "discord.gg/sBUEqqsJuC", target: "https://discord.gg/sBUEqqsJuC", isLink: true},
 }
 
 func (a *app) supportCard(c *ui.Context) {
 	sc := m3.Of(c).Scheme
-	a.settingsCard(c, "Support my work", m3.IconCoffee, func() {
-		m3.Text(c, m3.BodyMedium, "Every coffee, sponsorship, or share keeps the projects going.").TextColor(sc.OnSurfaceVariant)
+	a.settingsCard(c, "Developer & Community", m3.IconPerson, func() {
+		m3.Text(c, m3.BodyMedium, "Developed by Arnav.").TextColor(sc.OnSurfaceVariant)
 		ui.Column(c).Gap(2).Children(func() {
 			for i, opt := range supportOptions {
 				if i > 0 {
@@ -117,7 +112,7 @@ func (a *app) loadContributors() {
 	}
 	a.contributorsErr = ""
 	startTask(a, &a.contributorsLookup, 10*time.Second, func(ctx context.Context) ([]githubContributor, error) {
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://api.github.com/repos/EchoMusicApp/Desktop/contributors?per_page=30", nil)
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://api.github.com/repos/gesometeusa-maker/Sonifyx-Desktop/contributors?per_page=30", nil)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +151,7 @@ func (a *app) contributorsCard(c *ui.Context) {
 	a.loadContributors()
 	sc := m3.Of(c).Scheme
 	a.settingsCard(c, "Contributors", m3.IconPerson, func() {
-		m3.Text(c, m3.BodyMedium, "People who built and contributed to Echo Music Desktop on GitHub.").TextColor(sc.OnSurfaceVariant)
+		m3.Text(c, m3.BodyMedium, "People who built and contributed to Sonifyx Music Desktop on GitHub.").TextColor(sc.OnSurfaceVariant)
 		switch {
 		case a.contributorsLookup.busy():
 			m3.Text(c, m3.BodySmall, "Loading contributors…").TextColor(sc.OnSurfaceVariant)
@@ -237,7 +232,7 @@ func (a *app) reportCard(c *ui.Context) {
 	sc := m3.Of(c).Scheme
 	a.settingsCard(c, "Support", m3.IconError, func() {
 		ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-			settingLabel(c, "Something not working?", "Open a new issue on GitHub with the Echo Music, system, yt-dlp and ffmpeg versions filled in. Nothing about your account or listening is included.").Grow(1)
+			settingLabel(c, "Something not working?", "Open a new issue on GitHub with the Sonifyx Music, system, yt-dlp and ffmpeg versions filled in. Nothing about your account or listening is included.").Grow(1)
 			spec := m3.ButtonSpec{Label: "Report a problem", Kind: m3.Tonal, Size: m3.Small40, Key: "report-problem"}
 			if a.report.busy() {
 				spec.Disabled = true
@@ -271,9 +266,9 @@ func (a *app) reportProblem() {
 func (a *app) logsCard(c *ui.Context) {
 	a.settingsCard(c, "Logs", m3.IconFolder, func() {
 		ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-			body := "Echo Music keeps a log of what it does and what goes wrong, with no passwords or cookies in it."
+			body := "Sonifyx Music keeps a log of what it does and what goes wrong, with no passwords or cookies in it."
 			if a.logsDir == "" {
-				body = "Echo Music could not open its log file, so nothing is being logged."
+				body = "Sonifyx Music could not open its log file, so nothing is being logged."
 			}
 			settingLabel(c, "Log files", body).Grow(1)
 			if m3.Button(c, m3.ButtonSpec{Label: "Open logs folder", Kind: m3.Tonal, Size: m3.Small40, Disabled: a.logsDir == "", Key: "open-logs"}).Clicked() {
